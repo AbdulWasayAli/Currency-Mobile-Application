@@ -1,333 +1,244 @@
-# CurrenSee
+# CurrenSee — Currency Converter & Rate Alerts App
 
-**CurrenSee** is a Flutter-based currency companion app that provides real-time exchange rates, currency conversion, rate alerts, market news, PDF export, and a full user account system — all wrapped in a clean gold-themed UI with light & dark mode support.
-
----
-
-## Project & Release Info
-
-| Field | Value |
-|---|---|
-| **App Name** | CurrenSee |
-| **Package Name (`pubspec.yaml`)** | `curren_see` |
-| **Android Application ID** | `com.example.curren_see` |
-| **Current Version** | `1.0.0+1` (`versionName`: `1.0.0`, `versionCode`: `1`) |
-| **Dart SDK** | `^3.10.1` |
-| **Repository** | `https://github.com/AbdulWasayAli/Currency-Mobile-Application` |
-| **Firebase Project ID** | `currensee-636ed` |
-| **Initial Final Commit** | April 5, 2026 (`0a73c89` — `final mobile application`) |
-| **README Docs Commit** | May 25, 2026 (`4eb24f6` — `docs: add full project README`) |
-| **Latest Release APK Build** | Built locally on December 29, 2026 (`app-release.apk`, **56.2 MB**) |
-| **GitHub Release Tag** | Upload `app-release.apk` under GitHub → Releases (recommended tag: `v1.0.0`) |
-
-### Supported Platforms
-
-| Platform | Folder | Firebase Configured |
-|---|---|---|
-| Android | `android/` | Yes (`google-services.json` + `firebase_options.dart`) |
-| iOS | `ios/` | Yes (`firebase_options.dart`) |
-| Web | `web/` | Yes (`firebase_options.dart`) |
-| Windows | `windows/` | Yes (`firebase_options.dart`) |
-| Linux | `linux/` | Not configured in `firebase.json` |
+> A modern, full-featured currency companion mobile application built with **Flutter** and **Firebase**, providing real-time exchange rates, currency conversion, automated 15-minute rate alerts, market news, PDF export, and a complete user account system — wrapped in a clean gold-themed UI with light & dark mode support.
 
 ---
 
-## APK Build & Release
+## 📱 App Overview
 
-### Latest Built Release APK
+**CurrenSee** delivers an all-in-one currency tracking and conversion experience:
+- Users convert currencies in real time, browse all supported rates, and track conversion history.
+- Automated background checks monitor major currencies against **PKR** every **15 minutes** and send push/local alerts.
+- Users read currency news & market trends, manage their profile, submit community feedback, and switch seamlessly between Light & Dark themes.
 
-| Property | Value |
+---
+
+## 📦 Download APK (Android)
+
+Try the latest release build of **CurrenSee** on your Android device:
+
+- **Latest Release:** [Download APK from GitHub Releases](https://github.com/AbdulWasayAli/Currency-Mobile-Application/releases/latest)
+- **File:** `app-release.apk` (**56.2 MB** / `58,949,026` bytes)
+- **Version:** `v1.0.0` (`1.0.0+1` — `versionName`: `1.0.0`, `versionCode`: `1`)
+- **Build Date:** December 29, 2026 (`21:20:04 +05:00`)
+- **Build Duration:** `87.5s` (`flutter build apk --release`)
+- **SHA-256:** `CA9DB8A3329B7927FFB7AB94931CEE2529D1F4809B95309A0AC168DF825D814D`
+- **Signing:** `debug` signing config *(demo/testing APK — replace with a release keystore before Play Store distribution)*
+- **Platform:** Android *(enable "Install from unknown sources" if prompted)*
+
+> **Note:** `build/` is ignored by Git. Upload `build/app/outputs/flutter-apk/app-release.apk` under **GitHub → Releases → Create a new release** with tag `v1.0.0` so the download link above serves the APK directly.
+
+---
+
+## ✨ Features & Modules
+
+### 1. 🔐 Authentication & Onboarding
+- **Onboarding**: First-launch onboarding screens shown once (`seen_onboarding` flag in `shared_preferences`).
+- **Email/Password Auth**: Sign Up & Sign In with password validation and friendly error messages.
+- **Google Sign-In**: One-tap authentication via Google account.
+- **Persistent Session**: Auto-login via `FirebaseAuth.instance.authStateChanges()` (`AuthWrapper`).
+- **Password Rules**: Minimum 8 chars, uppercase, lowercase, number, and special character required on sign up.
+
+### 2. 💱 Currency Tools
+- **Currency Converter**: Convert between currencies in real time.
+- **Currency List**: Browse all supported currencies at a glance.
+- **Exchange Rate Information**: View live exchange rates with up-to-date values.
+- **Conversion History**: Review and track past currency conversions.
+- **PDF Export**: Export and print reports using `pdf` and `printing`.
+
+### 3. 🔔 Rate Alerts & Notifications
+- **Automated Rate Checks**: `RateCheckService` runs on startup and every **15 minutes**.
+- **Tracked Currencies**: Monitors **USD, EUR, GBP, SAR, AED, CNY** against **PKR**.
+- **Dual Notification Layer**: Remote **Firebase Cloud Messaging (FCM)** + local alerts via `flutter_local_notifications`.
+- **User Controls**: Toggleable via `master_switch_on` and `rate_alerts_on` preferences in `shared_preferences`.
+
+### 4. 📰 Currency News & Market Trends
+- **News Feed**: Dedicated Currency News & Market Trends screen.
+- **Article Details**: Full article view inside `NewsDetail_Screen`.
+- **External Links**: Open full sources directly via `url_launcher`.
+
+### 5. 👤 User Account & Profile
+- **Profile Management**: View and edit display name and profile photo (`image_picker`).
+- **Edit Profile & Change Password**: Dedicated account management screens.
+- **Cloud Sync**: User data backed by Cloud Firestore.
+
+### 6. 💬 Community & Support
+- **Submit Feedback**: Send app feedback and reviews directly to Cloud Firestore.
+- **All Feedbacks**: Browse community feedback and reviews.
+- **Help Center**: Dedicated User Support & Help Center screen.
+
+### 7. ⚙️ Settings & Theme
+- **Dark / Light Mode**: Smooth theme switching persisted via `Provider` + `ThemeProvider`.
+- **User Preferences**: Manage app and notification preferences.
+- **Brand Palette**: Gold-themed UI (`#C7A729`) defined in `lib/Constants/Constants.dart`.
+
+---
+
+## 📂 Project Folder Structure
+
+```text
+curren_see/
+├── android/                                  # Native Android build configs, Gradle fixes & manifests
+│   ├── build.gradle.kts                      # Enforces minimum compileSdk 34 for subprojects
+│   ├── gradle.properties                     # AndroidX, JVM & Flutter migrator flags
+│   └── app/
+│       ├── build.gradle.kts                  # App ID, Java 17, desugaring, MultiDex & signing
+│       └── src/main/AndroidManifest.xml      # App label ("CurrenSee") & POST_NOTIFICATIONS
+├── ios/                                      # Native iOS build configs & plists
+├── web/                                      # Web platform scaffold
+├── windows/                                  # Windows desktop scaffold
+├── linux/                                    # Linux desktop scaffold
+├── assets/
+│   └── logo.jpeg                             # App logo asset
+│
+├── lib/
+│   ├── main.dart                             # App entry — Firebase init, FCM, local notifications & RateCheckService
+│   ├── firebase_options.dart                 # FlutterFire multi-platform configuration (currensee-636ed)
+│   │
+│   ├── Constants/
+│   │   └── Constants.dart                    # Brand gold, light mode & dark mode color constants
+│   │
+│   ├── theme/
+│   │   ├── App_Theme.dart                    # Light & dark ThemeData definitions
+│   │   └── Theme_Provider.dart               # ChangeNotifier for theme switching & persistence
+│   │
+│   ├── Module/
+│   │   ├── currency_model.dart               # Currency data model
+│   │   └── NewsArticleModel.dart             # News article data model
+│   │
+│   └── Screens/
+│       ├── on_screen.dart                    # First-launch onboarding slides
+│       ├── Login_Screen.dart                 # Email/Password & Google Sign-In
+│       ├── Register_Screen.dart              # Account registration with validation
+│       ├── Home_Screen.dart                  # Main scaffold (drawer + bottom navigation)
+│       ├── HomeTab_Screen.dart               # Home dashboard tab content
+│       ├── CurrencyConverter_Screen.dart     # Real-time currency converter
+│       ├── Currency_ListScreen.dart          # All supported currencies list
+│       ├── ExchangeRate_InformationScreen.dart # Live exchange rate overview
+│       ├── CurrencyHistory_Screen.dart       # Conversion history tracker
+│       ├── RateAlerts_Screen.dart            # Rate alert configuration & status
+│       ├── CurrencyNews_MarketTrends_Screen.dart # Currency news & market trends feed
+│       ├── NewsDetail_Screen.dart            # Full news article viewer
+│       ├── AppNotifications_Screen.dart      # Notifications management screen
+│       ├── UserPreferences_Screen.dart       # App & alert toggle preferences
+│       ├── UserSupport_HelpCenter_Screen.dart # Support & help center
+│       ├── FeedBack_Screen.dart              # Submit feedback (Firestore)
+│       ├── AllFeedbacks_Screen.dart          # View community feedbacks & reviews
+│       ├── Profile_Screen.dart               # User profile view
+│       ├── EditProfile_Screen.dart           # Edit display name & profile photo
+│       └── Changepassword_Screen.dart        # Change account password
+│
+├── test/
+│   └── widget_test.dart                      # Default Flutter counter smoke test
+├── firebase.json                             # FlutterFire platform & project mapping
+├── .firebaserc                               # Default Firebase project alias
+├── pubspec.yaml                              # Version (1.0.0+1), dependencies & assets
+└── README.md
+```
+
+---
+
+## ⚙️ Tech Stack & Key Libraries
+
+| Category | Technology |
 |---|---|
-| **File Name** | `app-release.apk` |
-| **Output Path** | `build/app/outputs/flutter-apk/app-release.apk` |
-| **Version** | `1.0.0+1` (`versionName`: `1.0.0`, `versionCode`: `1`) |
-| **Size** | `56.2 MB` (`58,949,026` bytes / `56.22 MiB`) |
-| **Build Date** | December 29, 2026 (`21:20:04 +05:00`) |
-| **Build Command** | `flutter build apk --release` |
-| **Build Duration** | `87.5s` |
-| **SHA-256** | `CA9DB8A3329B7927FFB7AB94931CEE2529D1F4809B95309A0AC168DF825D814D` |
-| **Signing Config** | `debug` (development/demo APK — replace with release keystore for Play Store) |
+| **Framework** | Flutter (Dart `^3.10.1`) |
+| **Backend** | Firebase Auth, Cloud Firestore |
+| **Push Notifications** | Firebase Cloud Messaging (`firebase_messaging: ^15.0.0`) + `flutter_local_notifications: ^18.0.1` |
+| **State Management** | `provider: ^6.1.5+1` |
+| **HTTP / Networking** | `http: ^1.6.0` |
+| **Google Sign-In** | `google_sign_in` |
+| **PDF Export** | `pdf: ^3.10.7` + `printing: ^5.12.0` |
+| **Image Picker** | `image_picker: ^1.2.1` |
+| **Permissions** | `permission_handler: ^11.3.0` |
+| **Formatting** | `intl: ^0.19.0` |
+| **External Links** | `url_launcher: ^6.2.1` |
+| **Local Storage** | `shared_preferences: ^2.2.2` |
+| **Icons** | `cupertino_icons: ^1.0.8` |
+| **Dev Tools** | `flutter_lints: ^6.0.0`, `flutter_launcher_icons: ^0.13.1`, `flutter_test` |
 
-> **Tip:** `build/` is ignored by Git, so to share this APK publicly upload `build/app/outputs/flutter-apk/app-release.apk` under **GitHub → Releases → Create a new release** with tag `v1.0.0`.
+---
 
-### Build Commands
+## 🚀 How to Run (Step-by-Step)
 
-#### Release APK (universal)
+### Prerequisites
+- **Flutter SDK** compatible with Dart `^3.10.1` — verify with `flutter --version`
+- **Android Studio** (with Java 17) or **VS Code** with Flutter & Dart plugins
+- **Connected Android Device** or Emulator/Simulator
+
+### Setup
+
 ```bash
+# 1. Clone the repository
+git clone https://github.com/AbdulWasayAli/Currency-Mobile-Application.git
+cd Currency-Mobile-Application
+
+# 2. Install dependencies
+flutter pub get
+
+# 3. Verify Firebase configuration files are present:
+#    android/app/google-services.json
+#    lib/firebase_options.dart
+
+# 4. Check connected devices
+flutter devices
+
+# 5. Run the app
+flutter run
+
+# 6. Build release APK
 flutter build apk --release
-```
-Output location:
-```
-build/app/outputs/flutter-apk/app-release.apk
-```
 
-#### Split APKs (smaller per-ABI size)
-```bash
+# Optional: Split APKs (smaller per-ABI size)
 flutter build apk --split-per-abi
-```
 
-#### Android App Bundle (for Google Play)
-```bash
+# Optional: Android App Bundle (for Google Play)
 flutter build appbundle --release
 ```
 
-### Android Build Configuration
-- **`android/app/build.gradle.kts`:**
-  - **Application ID:** `com.example.curren_see`
-  - **Java / Kotlin Target:** `17`
-  - **Core Library Desugaring:** Enabled (`com.android.tools:desugar_jdk_libs:2.1.4`)
-  - **MultiDex:** Enabled (`multiDexEnabled = true`)
-  - **Signing Config (release):** Currently uses the `debug` signing config — replace with a proper release keystore before Play Store distribution.
-- **`android/build.gradle.kts`:**
-  - Enforces a minimum `compileSdk 34` for all Android subprojects (prevents `android:attr/lStar not found` in plugins like `printing`).
-- **`android/gradle.properties`:**
-  - `android.useAndroidX=true`
-  - `android.builtInKotlin=false`
-  - `android.newDsl=false`
-  - `org.gradle.jvmargs=-Xmx8G -XX:MaxMetaspaceSize=4G -XX:ReservedCodeCacheSize=512m -XX:+HeapDumpOnOutOfMemoryError`
-- **Permissions (`android/app/src/main/AndroidManifest.xml`):**
-  - `android.permission.POST_NOTIFICATIONS`
-
 ---
 
-## Tech Stack
+## 🔥 Firebase Services Used
 
-| Layer | Technology |
+| Service | Purpose |
 |---|---|
-| Framework | Flutter (Dart `^3.10.1`) |
-| Authentication | Firebase Auth — Email/Password & Google Sign-In |
-| Database | Cloud Firestore |
-| Notifications | Firebase Cloud Messaging (FCM) + `flutter_local_notifications` |
-| State Management | Provider |
-| HTTP Client | `http` |
-| Local Storage | `shared_preferences` |
-| Media | `image_picker` |
-| PDF Export | `pdf` + `printing` |
-| Formatting | `intl` |
-| External Links | `url_launcher` |
+| **Firebase Auth** | Email/Password login, Google Sign-In, persistent auth state |
+| **Cloud Firestore** | User profiles, community feedback & app data |
+| **Firebase Cloud Messaging (FCM)** | Remote push notifications & background message handler |
 
----
-
-## Features
-
-### Authentication
-- Email/Password Sign Up & Sign In
-- Google Sign-In
-- Onboarding screen (`OnScreen`) shown only on first launch (`seen_onboarding` flag in `shared_preferences`)
-- Auth state persistence via `FirebaseAuth.instance.authStateChanges()` (`AuthWrapper`)
-
-### Currency Tools
-- **Currency Converter** — Convert between currencies in real time
-- **Currency List** — Browse supported currencies
-- **Exchange Rate Information** — View live exchange rates at a glance
-- **Conversion History** — Track past conversions
-
-### Rate Alerts
-- Automated background rate check every **15 minutes** (`RateCheckService` in `lib/main.dart`)
-- Tracks **USD, EUR, GBP, SAR, AED, CNY** against **PKR**
-- Triggers local push notifications when rates change
-- Controlled via `master_switch_on` and `rate_alerts_on` preferences in `shared_preferences`
-
-### News & Trends
-- Currency News & Market Trends screen
-- News Detail view with full article content
-- External article links via `url_launcher`
-
-### User Account
-- Profile screen with editable display name and profile photo (`image_picker`)
-- Edit Profile and Change Password screens
-- Firestore-backed user data
-
-### Community
-- Feedback submission (stored in Cloud Firestore)
-- All Feedbacks / Reviews screen
-
-### Settings & More
-- **Dark / Light Mode** toggle (persisted via `Provider` + `ThemeProvider`)
-- User Preferences screen
-- App Notifications management screen
-- User Support & Help Center
-- PDF export support (`pdf` + `printing`)
-
----
-
-## Project Structure
-
-```
-d:\curren_see\
-├── android/                                  # Android native project & Gradle config
-├── assets/                                   # App assets (currently contains logo.jpeg)
-├── ios/                                      # iOS native project
-├── linux/                                    # Linux desktop scaffold
-├── web/                                      # Web scaffold
-├── windows/                                  # Windows desktop scaffold
-├── test/
-│   └── widget_test.dart                      # Default Flutter smoke test
-├── lib/
-│   ├── main.dart                             # App entry, Firebase init, FCM setup, RateCheckService
-│   ├── firebase_options.dart                 # FlutterFire generated config
-│   ├── Constants/
-│   │   └── Constants.dart                    # Brand, light, and dark mode color constants
-│   ├── theme/
-│   │   ├── App_Theme.dart                    # Light and dark ThemeData
-│   │   └── Theme_Provider.dart               # ChangeNotifier for theme switching
-│   ├── Module/
-│   │   ├── currency_model.dart
-│   │   └── NewsArticleModel.dart
-│   └── Screens/
-│       ├── on_screen.dart                    # Onboarding
-│       ├── Login_Screen.dart                 # Sign In
-│       ├── Register_Screen.dart              # Sign Up
-│       ├── Home_Screen.dart                  # Main scaffold (drawer + bottom nav)
-│       ├── HomeTab_Screen.dart               # Home tab content
-│       ├── CurrencyConverter_Screen.dart
-│       ├── Currency_ListScreen.dart
-│       ├── ExchangeRate_InformationScreen.dart
-│       ├── CurrencyHistory_Screen.dart
-│       ├── RateAlerts_Screen.dart
-│       ├── CurrencyNews_MarketTrends_Screen.dart
-│       ├── NewsDetail_Screen.dart
-│       ├── AppNotifications_Screen.dart
-│       ├── UserPreferences_Screen.dart
-│       ├── UserSupport_HelpCenter_Screen.dart
-│       ├── FeedBack_Screen.dart
-│       ├── AllFeedbacks_Screen.dart
-│       ├── Profile_Screen.dart
-│       ├── EditProfile_Screen.dart
-│       └── Changepassword_Screen.dart
-├── firebase.json                             # FlutterFire & Firebase config
-├── .firebaserc                               # Default Firebase project alias
-└── pubspec.yaml                              # App metadata, version, and dependencies
-```
-
----
-
-## Dependencies (`pubspec.yaml`)
-
-### Runtime Dependencies
-
-| Package | Version Constraint |
-|---|---|
-| `cupertino_icons` | `^1.0.8` |
-| `firebase_core` | (unpinned) |
-| `firebase_auth` | (unpinned) |
-| `cloud_firestore` | (unpinned) |
-| `provider` | `^6.1.5+1` |
-| `http` | `^1.6.0` |
-| `pdf` | `^3.10.7` |
-| `printing` | `^5.12.0` |
-| `intl` | `^0.19.0` |
-| `shared_preferences` | `^2.2.2` |
-| `url_launcher` | `^6.2.1` |
-| `google_sign_in` | (unpinned) |
-| `image_picker` | `^1.2.1` |
-| `firebase_messaging` | `^15.0.0` |
-| `permission_handler` | `^11.3.0` |
-| `flutter_local_notifications` | `^18.0.1` |
-
-### Dev Dependencies
-
-| Package | Version Constraint |
-|---|---|
-| `flutter_test` | SDK |
-| `flutter_lints` | `^6.0.0` |
-| `flutter_launcher_icons` | `^0.13.1` |
-
----
-
-## Installation
-
-### 1) Prerequisites
-- **Flutter SDK** compatible with Dart `^3.10.1`
-- **Android Studio** (with Java 17) for Android builds, or **Xcode** for iOS builds
-- A **Firebase project** configured for the app
-
-### 2) Install packages
-From the project root:
-
-```bash
-flutter pub get
-```
-
----
-
-## Firebase Setup
-
-### 1) Enable Firebase Services
-- **Firebase Authentication**
-  - Email/Password
-  - Google Sign-In
-- **Cloud Firestore**
-- **Firebase Cloud Messaging (FCM)**
-
-### 2) FlutterFire Configuration
-This repository includes `lib/firebase_options.dart` and `firebase.json` targeting Firebase project `currensee-636ed`.
-
-To re-generate configuration for your own Firebase project:
+- **Firebase Project ID:** `currensee-636ed`
+- **Configured Platforms:** Android, iOS, Web, Windows *(Linux not configured in `firebase.json`)*
+- To reconfigure with your own Firebase project:
 
 ```bash
 flutterfire configure
 ```
 
-> **Note:** `firebase.json` also declares a `functions` codebase pointing to `functions/`, which is not included in this repository.
-
 ---
 
-## Running the App
+## 🌐 Currency API & Notifications
 
-```bash
-flutter run
-```
-
----
-
-## Currency API
-
-Live exchange rates are fetched from a free, open-source API (no API key required):
-
-```
+### Live Exchange Rate API
+Free, open-source API (no API key required):
+```text
 https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/pkr.json
 ```
 
----
-
-## Notifications (FCM + Local Alerts)
-
+### Notification Layer
 | Type | Usage |
 |---|---|
-| **FCM (Firebase Cloud Messaging)** | Remote push notifications (background handler in `lib/main.dart`) |
-| **`flutter_local_notifications`** | Local rate-change alerts triggered on startup and every **15 minutes** |
+| **FCM** | Remote push notifications via `_firebaseMessagingBackgroundHandler` |
+| **Local Alerts** | `RateCheckService` checks **USD, EUR, GBP, SAR, AED, CNY** vs **PKR** every **15 minutes** |
 
-- Android notification channel ID: `high_importance_channel` (`High Importance Notifications`)
-- Previous rate snapshots are persisted in `shared_preferences` under `previous_rates`
-- Controlled by `master_switch_on` and `rate_alerts_on` in `shared_preferences`
-
----
-
-## Authentication Rules
-
-### Sign Up — Password Requirements
-Password must contain:
-- At least **8 characters**
-- At least one **uppercase letter** (A–Z)
-- At least one **lowercase letter** (a–z)
-- At least one **number** (0–9)
-- At least one **special character** (`!@#$%^&*` etc.)
-
-### Sign In — Error Messaging
-User-friendly messages are shown for common failures:
-- Invalid email format
-- Wrong email or password
-- Disabled account
-- Too many attempts
-- No internet connection
-- Google Sign-In cancelled
+- **Android Channel ID:** `high_importance_channel` (`High Importance Notifications`)
+- **Snapshot Storage:** Previous rates saved under `previous_rates` in `shared_preferences`
+- **Permission:** `android.permission.POST_NOTIFICATIONS`
 
 ---
 
-## App Theme
+## 🎨 App Theme Palette
 
-Brand color palette defined in `lib/Constants/Constants.dart`:
+Defined in `lib/Constants/Constants.dart`:
 
 | Token | Hex |
 |---|---|
@@ -338,35 +249,43 @@ Brand color palette defined in `lib/Constants/Constants.dart`:
 | Dark Background (`darkBg`) | `#0D0D0D` |
 | Dark Card (`darkCard`) | `#1E1E1E` |
 
-- Themes: `lib/theme/App_Theme.dart`
-- Theme state management: `lib/theme/Theme_Provider.dart`
+---
+
+## 📸 App Screens Summary
+
+| Screen | Category | Description |
+|---|---|---|
+| OnScreen | Auth | First-launch onboarding slides (shown once) |
+| Login / Register | Auth | Email/Password & Google Sign-In with validation |
+| Home Screen & Home Tab | Main | Main scaffold with drawer, bottom nav & overview |
+| Currency Converter | Currency | Convert between currencies in real time |
+| Currency List | Currency | Browse supported currencies |
+| Exchange Rate Info | Currency | Live exchange rates at a glance |
+| Conversion History | Currency | Track past conversions |
+| Rate Alerts | Alerts | Manage 15-minute rate change alerts |
+| News & Market Trends | News | Browse currency news & market insights |
+| News Detail | News | Read full article & open external links |
+| App Notifications | Settings | Manage notification preferences & alerts |
+| User Preferences | Settings | Master alert switches & app settings |
+| Support & Help Center | Support | Help resources and user support |
+| Feedback / All Feedbacks | Community | Submit feedback & browse community reviews |
+| Profile / Edit Profile | Account | View & update display name and photo |
+| Change Password | Account | Update account password |
 
 ---
 
-## Running Tests
+## 🛠️ Android Build Config & Notes
 
-```bash
-flutter test
-```
-
-> **Note:** `test/widget_test.dart` currently still contains the default Flutter counter smoke test and has not yet been updated for CurrenSee widgets.
-
----
-
-## Test Credentials
-
-> Warning: Remove or replace test credentials before sharing sensitive access publicly.
-
-| Account | Email | Password | Auth Method |
-|---|---|---|---|
-| Test User 1 | `user1@gmail.com` | `Us@12345678` | Email/Password |
-| Google Account | Any Gmail | Any Gmail | Google Sign-In |
+- **`android/app/build.gradle.kts`**: `applicationId: com.example.curren_see`, Java/Kotlin `17`, `coreLibraryDesugaring` (`desugar_jdk_libs:2.1.4`), `multiDexEnabled = true`, release signing currently set to `debug`.
+- **`android/build.gradle.kts`**: Enforces minimum `compileSdk 34` for Android subprojects (fixes `android:attr/lStar not found` in plugins like `printing`).
+- **`android/gradle.properties`**: `android.useAndroidX=true`, `android.builtInKotlin=false`, `android.newDsl=false`.
+- **Launcher Icon Asset Note**: `pubspec.yaml` references `assets/logo.png` under `flutter_launcher_icons`, while `assets/` currently contains `logo.jpeg`.
+- **Tests Note**: `test/widget_test.dart` currently contains the default Flutter counter smoke test.
+- **Firebase Functions Note**: `firebase.json` declares a `functions` block pointing to `functions/`, which is not included in this repository.
 
 ---
 
-## Notes / Troubleshooting
+## 👨‍💻 Developer
 
-- **Launcher Icon Asset Mismatch:** `pubspec.yaml` configures `flutter_launcher_icons` with `image_path: "assets/logo.png"`, while the `assets/` directory currently contains `logo.jpeg`. Rename or convert the file (or update `pubspec.yaml`) before re-running `dart run flutter_launcher_icons`.
-- **Firebase Issues:** Ensure `android/app/google-services.json` (and iOS `GoogleService-Info.plist` if building for iOS) matches your Firebase project, and confirm Auth providers are enabled in Firebase Console.
-- **Notifications Not Appearing:** Confirm the `POST_NOTIFICATIONS` permission is granted on Android 13+ and FCM is properly configured.
-- **Release Signing:** Update `signingConfig` in `android/app/build.gradle.kts` from `debug` to a release keystore before publishing to production.
+**Abdul Wasay Ali**
+GitHub: [@AbdulWasayAli](https://github.com/AbdulWasayAli)
