@@ -17,7 +17,8 @@
 | **Firebase Project ID** | `currensee-636ed` |
 | **Initial Final Commit** | April 5, 2026 (`0a73c89` — `final mobile application`) |
 | **README Docs Commit** | May 25, 2026 (`4eb24f6` — `docs: add full project README`) |
-| **APK / GitHub Release** | No `.apk` file or GitHub Release tag is currently published in this repo |
+| **Latest Release APK Build** | Built locally on December 29, 2026 (`app-release.apk`, **56.2 MB**) |
+| **GitHub Release Tag** | Upload `app-release.apk` under GitHub → Releases (recommended tag: `v1.0.0`) |
 
 ### Supported Platforms
 
@@ -33,9 +34,25 @@
 
 ## APK Build & Release
 
-> **Note:** There is currently no pre-built `.apk` stored in this repository and no published GitHub Release tag yet. You can build the APK locally using the commands below and upload it under **GitHub → Releases → Create a new release** (for example, tag `v1.0.0`).
+### Latest Built Release APK
 
-### Build Release APK
+| Property | Value |
+|---|---|
+| **File Name** | `app-release.apk` |
+| **Output Path** | `build/app/outputs/flutter-apk/app-release.apk` |
+| **Version** | `1.0.0+1` (`versionName`: `1.0.0`, `versionCode`: `1`) |
+| **Size** | `56.2 MB` (`58,949,026` bytes / `56.22 MiB`) |
+| **Build Date** | December 29, 2026 (`21:20:04 +05:00`) |
+| **Build Command** | `flutter build apk --release` |
+| **Build Duration** | `87.5s` |
+| **SHA-256** | `CA9DB8A3329B7927FFB7AB94931CEE2529D1F4809B95309A0AC168DF825D814D` |
+| **Signing Config** | `debug` (development/demo APK — replace with release keystore for Play Store) |
+
+> **Tip:** `build/` is ignored by Git, so to share this APK publicly upload `build/app/outputs/flutter-apk/app-release.apk` under **GitHub → Releases → Create a new release** with tag `v1.0.0`.
+
+### Build Commands
+
+#### Release APK (universal)
 ```bash
 flutter build apk --release
 ```
@@ -44,22 +61,32 @@ Output location:
 build/app/outputs/flutter-apk/app-release.apk
 ```
 
-### Build Split APKs (smaller per-ABI size)
+#### Split APKs (smaller per-ABI size)
 ```bash
 flutter build apk --split-per-abi
 ```
 
-### Build Android App Bundle (for Google Play)
+#### Android App Bundle (for Google Play)
 ```bash
 flutter build appbundle --release
 ```
 
-### Android Build Configuration (`android/app/build.gradle.kts`)
-- **Java / Kotlin Target:** `17`
-- **Core Library Desugaring:** Enabled (`com.android.tools:desugar_jdk_libs:2.1.4`)
-- **MultiDex:** Enabled (`multiDexEnabled = true`)
-- **Signing Config (release):** Currently uses the `debug` signing config — replace with a proper release keystore before Play Store distribution.
-- **Permissions (`AndroidManifest.xml`):** `android.permission.POST_NOTIFICATIONS`
+### Android Build Configuration
+- **`android/app/build.gradle.kts`:**
+  - **Application ID:** `com.example.curren_see`
+  - **Java / Kotlin Target:** `17`
+  - **Core Library Desugaring:** Enabled (`com.android.tools:desugar_jdk_libs:2.1.4`)
+  - **MultiDex:** Enabled (`multiDexEnabled = true`)
+  - **Signing Config (release):** Currently uses the `debug` signing config — replace with a proper release keystore before Play Store distribution.
+- **`android/build.gradle.kts`:**
+  - Enforces a minimum `compileSdk 34` for all Android subprojects (prevents `android:attr/lStar not found` in plugins like `printing`).
+- **`android/gradle.properties`:**
+  - `android.useAndroidX=true`
+  - `android.builtInKotlin=false`
+  - `android.newDsl=false`
+  - `org.gradle.jvmargs=-Xmx8G -XX:MaxMetaspaceSize=4G -XX:ReservedCodeCacheSize=512m -XX:+HeapDumpOnOutOfMemoryError`
+- **Permissions (`android/app/src/main/AndroidManifest.xml`):**
+  - `android.permission.POST_NOTIFICATIONS`
 
 ---
 
