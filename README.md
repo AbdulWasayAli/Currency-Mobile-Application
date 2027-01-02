@@ -4,6 +4,49 @@
 
 ---
 
+## 🖼️ App Screenshots
+
+### Core App Flow
+
+<table>
+  <tr>
+    <td align="center"><b>Onboarding</b><br/><img src="screenshots/01_onboarding.jpg" width="220" alt="Onboarding Screen"/></td>
+    <td align="center"><b>Login</b><br/><img src="screenshots/02_login.jpg" width="220" alt="Login Screen"/></td>
+    <td align="center"><b>Home Dashboard</b><br/><img src="screenshots/03_home.jpg" width="220" alt="Home Dashboard Screen"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Currency Converter</b><br/><img src="screenshots/04_converter.jpg" width="220" alt="Currency Converter Screen"/></td>
+    <td align="center"><b>Currency List (339+)</b><br/><img src="screenshots/05_currency_list.jpg" width="220" alt="Currency List Screen"/></td>
+    <td align="center"><b>30-Day Trend Chart</b><br/><img src="screenshots/06_exchange_rate_info.jpg" width="220" alt="Exchange Rate Info Screen"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Rate History Report (PDF)</b><br/><img src="screenshots/07_pdf_report.jpg" width="220" alt="Rate History PDF Report"/></td>
+    <td align="center"><b>Rate Alerts</b><br/><img src="screenshots/08_rate_alerts.jpg" width="220" alt="Rate Alerts Screen"/></td>
+    <td align="center"><b>Live Notifications</b><br/><img src="screenshots/09_notifications.jpg" width="220" alt="Notifications Screen"/></td>
+  </tr>
+</table>
+
+### News, Community & Support
+
+<table>
+  <tr>
+    <td align="center"><b>News &amp; Market Trends</b><br/><img src="screenshots/10_news_trends.jpg" width="220" alt="News and Market Trends"/></td>
+    <td align="center"><b>User Reviews</b><br/><img src="screenshots/11_reviews.jpg" width="220" alt="User Reviews Screen"/></td>
+    <td align="center"><b>Help &amp; Support</b><br/><img src="screenshots/12_help_support.jpg" width="220" alt="Help and Support Screen"/></td>
+  </tr>
+</table>
+
+### Light Mode vs Dark Mode
+
+<table>
+  <tr>
+    <td align="center"><b>Profile — Light Mode</b><br/><img src="screenshots/13_profile_light.jpg" width="240" alt="Profile Light Mode"/></td>
+    <td align="center"><b>Profile — Dark Mode</b><br/><img src="screenshots/14_profile_dark.jpg" width="240" alt="Profile Dark Mode"/></td>
+  </tr>
+</table>
+
+---
+
 ## 📱 App Overview
 
 **CurrenSee** delivers an all-in-one currency tracking and conversion experience:
@@ -160,7 +203,7 @@ curren_see/
 
 ---
 
-## 🚀 How to Run (Step-by-Step)
+## How to Run (Step-by-Step)
 
 ### Prerequisites
 - **Flutter SDK** compatible with Dart `^3.10.1` — verify with `flutter --version`
@@ -249,49 +292,6 @@ Defined in `lib/Constants/Constants.dart`:
 | Light Background (`lightBg`) | `#F5F0E8` |
 | Dark Background (`darkBg`) | `#0D0D0D` |
 | Dark Card (`darkCard`) | `#1E1E1E` |
-
----
-
-## 🖼️ App Screenshots
-
-### Core App Flow
-
-<table>
-  <tr>
-    <td align="center"><b>Onboarding</b><br/><img src="screenshots/01_onboarding.jpg" width="220" alt="Onboarding Screen"/></td>
-    <td align="center"><b>Login</b><br/><img src="screenshots/02_login.jpg" width="220" alt="Login Screen"/></td>
-    <td align="center"><b>Home Dashboard</b><br/><img src="screenshots/03_home.jpg" width="220" alt="Home Dashboard Screen"/></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Currency Converter</b><br/><img src="screenshots/04_converter.jpg" width="220" alt="Currency Converter Screen"/></td>
-    <td align="center"><b>Currency List (339+)</b><br/><img src="screenshots/05_currency_list.jpg" width="220" alt="Currency List Screen"/></td>
-    <td align="center"><b>30-Day Trend Chart</b><br/><img src="screenshots/06_exchange_rate_info.jpg" width="220" alt="Exchange Rate Info Screen"/></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Rate History Report (PDF)</b><br/><img src="screenshots/07_pdf_report.jpg" width="220" alt="Rate History PDF Report"/></td>
-    <td align="center"><b>Rate Alerts</b><br/><img src="screenshots/08_rate_alerts.jpg" width="220" alt="Rate Alerts Screen"/></td>
-    <td align="center"><b>Live Notifications</b><br/><img src="screenshots/09_notifications.jpg" width="220" alt="Notifications Screen"/></td>
-  </tr>
-</table>
-
-### News, Community & Support
-
-<table>
-  <tr>
-    <td align="center"><b>News &amp; Market Trends</b><br/><img src="screenshots/10_news_trends.jpg" width="220" alt="News and Market Trends"/></td>
-    <td align="center"><b>User Reviews</b><br/><img src="screenshots/11_reviews.jpg" width="220" alt="User Reviews Screen"/></td>
-    <td align="center"><b>Help &amp; Support</b><br/><img src="screenshots/12_help_support.jpg" width="220" alt="Help and Support Screen"/></td>
-  </tr>
-</table>
-
-### Light Mode vs Dark Mode
-
-<table>
-  <tr>
-    <td align="center"><b>Profile — Light Mode</b><br/><img src="screenshots/13_profile_light.jpg" width="240" alt="Profile Light Mode"/></td>
-    <td align="center"><b>Profile — Dark Mode</b><br/><img src="screenshots/14_profile_dark.jpg" width="240" alt="Profile Dark Mode"/></td>
-  </tr>
-</table>
 
 ---
 
